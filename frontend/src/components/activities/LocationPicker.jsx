@@ -1,13 +1,12 @@
 import { useEffect, useState } from "react";
-import { MapContainer, Marker, TileLayer, useMap, useMapEvents } from "react-leaflet";
+import { MapContainer, Marker, useMap, useMapEvents } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import { Crosshair, Loader2 } from "lucide-react";
 import Button from "../common/Button";
 import useGeolocation from "../../hooks/useGeolocation";
 import { markerIcon } from "../../utils/leafletIcon";
-
-const DEFAULT_CENTER = [20.5937, 78.9629]; // India overview; change for your market
-const DEFAULT_ZOOM = 5;
+import OsmTileLayer from "./OsmTileLayer";
+import { DEFAULT_MAP_CENTER, DEFAULT_MAP_ZOOM } from "../../utils/geo";
 
 const round = (n) => Number(n.toFixed(6));
 
@@ -52,15 +51,12 @@ export default function LocationPicker({ value, onChange, error }) {
       </div>
 
       <MapContainer
-        center={value ? [value.lat, value.lng] : DEFAULT_CENTER}
-        zoom={value ? 15 : DEFAULT_ZOOM}
+        center={value ? [value.lat, value.lng] : DEFAULT_MAP_CENTER}
+        zoom={value ? 15 : DEFAULT_MAP_ZOOM}
         scrollWheelZoom={false}
         className={`isolate h-72 w-full rounded-2xl ${error ? "ring-2 ring-red-400" : ""}`}
       >
-        <TileLayer
-          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-          url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
-        />
+        <OsmTileLayer />
         <ClickToPlace onPick={onChange} />
         <FlyTo target={flyTarget} />
         {value && (

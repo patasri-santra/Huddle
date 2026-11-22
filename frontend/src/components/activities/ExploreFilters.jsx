@@ -115,7 +115,7 @@ export default function ExploreFilters({
               </select>
             </div>
             <Button variant="outline" onClick={geo.clear}>
-              <X size={16} /> Stop using location
+              <X size={16} /> Clear location
             </Button>
           </>
         ) : (

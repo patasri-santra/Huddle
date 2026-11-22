@@ -21,7 +21,7 @@ app.use((req, res, next) => {
 });
 
 app.get("/api/health", (req, res) => {
-  res.status(200).json({ success: true, message: "Find My Crew API is running" });
+  res.status(200).json({ success: true, message: "Huddle API is running" });
 });
 
 app.use("/api/auth", authRoutes);

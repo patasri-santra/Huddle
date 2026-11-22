@@ -15,7 +15,7 @@ export default function Footer() {
             <span className="grid h-8 w-8 place-items-center rounded-full bg-primary text-white">
               <Compass size={18} />
             </span>
-            Find My Crew
+            Huddle
           </Link>
           <p className="max-w-xs text-sm text-ink/70">Find your people. Share your moments.</p>
         </div>
@@ -50,7 +50,7 @@ export default function Footer() {
       </div>
 
       <p className="border-t border-gray-100 py-4 text-center text-xs text-ink/60">
-        © {new Date().getFullYear()} Find My Crew
+        © {new Date().getFullYear()} Huddle
       </p>
     </footer>
   );

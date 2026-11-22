@@ -91,7 +91,7 @@ export default function LandingPage() {
           Find your people. <span className="text-primary">Share your moments.</span>
         </h1>
         <p className="mx-auto mt-5 max-w-xl text-lg text-ink/70">
-          Find My Crew connects you with people nearby who love the same things, from badminton and café
+          Huddle connects you with people nearby who love the same things, from badminton and café
           hops to coding sessions and photo walks.
         </p>
         <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
@@ -118,9 +118,7 @@ export default function LandingPage() {
       {/* Categories */}
       <section className="mx-auto w-full max-w-6xl px-4 py-12">
         <h2 className="mb-6 text-2xl font-extrabold">Popular categories</h2>
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
           <CategoryGrid />
-        </div>
       </section>
 
       {/* How it works */}
@@ -171,7 +169,7 @@ export default function LandingPage() {
             </p>
             <div className="mt-6">
               <Button to={user ? "/create-activity" : "/register"} variant="outline" size="lg">
-                {user ? "Create an Activity" : "Join Find My Crew"}
+                {user ? "Create an Activity" : "Join Huddle"}
               </Button>
             </div>
           </div>

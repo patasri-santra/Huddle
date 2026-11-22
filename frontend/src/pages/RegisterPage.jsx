@@ -19,7 +19,7 @@ export default function RegisterPage() {
   const onSubmit = async (data) => {
     try {
       await registerUser(data);
-      toast.success("Welcome to Find My Crew!");
+      toast.success("Welcome to Huddle!");
       navigate("/dashboard");
     } catch (err) {
       toast.error(err.response?.data?.message || "Something went wrong");

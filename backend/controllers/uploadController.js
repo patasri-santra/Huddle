@@ -8,7 +8,7 @@ export const uploadImage = async (req, res) => {
   const result = await new Promise((resolve, reject) => {
     cloudinary.uploader
       .upload_stream(
-        { folder: "find-my-crew", resource_type: "image", allowed_formats: ["jpg", "png", "webp"] },
+        { folder: "Huddle", resource_type: "image", allowed_formats: ["jpg", "png", "webp"] },
         (error, uploaded) => {
           if (error) {
             console.error("Cloudinary upload failed:", error.message);

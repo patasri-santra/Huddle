@@ -36,7 +36,7 @@ export default function LoginPage() {
       >
         <div>
           <h1 className="text-2xl font-extrabold">Welcome back</h1>
-          <p className="text-sm text-gray-500">Log in to find your crew.</p>
+          <p className="text-sm text-gray-500">Log in to Huddle</p>
         </div>
 
         <FormField
