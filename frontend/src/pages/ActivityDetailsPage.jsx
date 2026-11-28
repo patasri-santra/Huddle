@@ -39,7 +39,6 @@ export default function ActivityDetailsPage() {
   const [joining, setJoining] = useState(false);
 
   const activityQuery = useFetch(() => getActivityById(id), [id]);
-  // Guests have no requests, so skip the API call for them
   const requestsQuery = useFetch(
     () => (user ? getSentRequests() : Promise.resolve({ data: { requests: [] } })),
     [user?._id]
@@ -47,7 +46,7 @@ export default function ActivityDetailsPage() {
 
   const handleJoin = async () => {
     if (!user) {
-      navigate("/login", { state: { from: location } }); // login sends them back here
+      navigate("/login", { state: { from: location } }); 
       return;
     }
 
@@ -59,7 +58,6 @@ export default function ActivityDetailsPage() {
       toast.error(err.response?.data?.message || "Couldn't send your request");
     } finally {
       setJoining(false);
-      // success or failure, re-sync with the server's truth
       activityQuery.reload();
       requestsQuery.reload();
     }
@@ -121,7 +119,6 @@ export default function ActivityDetailsPage() {
       </div>
 
       <div className="mt-8 grid gap-8 lg:grid-cols-3">
-        {/* Join card comes first in the page so it's near the top on phones */}
         <aside className="space-y-4 lg:sticky lg:top-24 lg:col-start-3 lg:row-start-1 lg:self-start">
           <div className="space-y-5 rounded-3xl bg-white p-6 shadow-sm">
             <div className="space-y-2 text-sm">

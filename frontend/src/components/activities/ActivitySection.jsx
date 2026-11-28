@@ -7,8 +7,6 @@ import ActivityCardSkeleton from "./ActivityCardSkeleton";
 
 const gridClass = "grid gap-6 sm:grid-cols-2 lg:grid-cols-3";
 
-// One "shelf" of activities. Each dashboard section hands it a different data source.
-// `override` replaces the content entirely (used for the "allow location" prompt).
 export default function ActivitySection({ title, subtitle, viewAllTo, query, getItems, empty, override }) {
   const items = query.data ? getItems(query.data) : [];
 

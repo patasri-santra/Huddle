@@ -82,7 +82,6 @@ export default function LandingPage() {
 
   return (
     <>
-      {/* Hero */}
       <section className="mx-auto max-w-6xl px-4 pb-16 pt-14 text-center sm:pt-20">
         <span className="inline-flex items-center gap-2 rounded-full bg-peach px-4 py-1.5 text-sm font-semibold">
           <MapPin size={14} className="text-primary" /> Activities near you
@@ -104,7 +103,6 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Featured activities (live from the API) */}
       <section className="mx-auto w-full max-w-6xl px-4 py-12">
         <div className="mb-6 flex items-end justify-between gap-4">
           <h2 className="text-2xl font-extrabold">Featured activities</h2>
@@ -115,13 +113,11 @@ export default function LandingPage() {
         <FeaturedActivities />
       </section>
 
-      {/* Categories */}
       <section className="mx-auto w-full max-w-6xl px-4 py-12">
         <h2 className="mb-6 text-2xl font-extrabold">Popular categories</h2>
           <CategoryGrid />
       </section>
 
-      {/* How it works */}
       <section id="how-it-works" className="mt-8 bg-white py-16">
         <div className="mx-auto max-w-6xl px-4">
           <h2 className="mb-10 text-center text-2xl font-extrabold">How it works</h2>
@@ -141,7 +137,6 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Community benefits */}
       <section className="mx-auto w-full max-w-6xl px-4 py-16">
         <h2 className="mb-8 text-2xl font-extrabold">Why you'll like it here</h2>
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -155,7 +150,6 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Sign-up nudge */}
       {!loading && (
         <section className="mx-auto w-full max-w-6xl px-4">
           <div className="rounded-3xl bg-primary px-6 py-12 text-center text-white sm:px-12">

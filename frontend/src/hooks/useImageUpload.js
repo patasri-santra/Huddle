@@ -8,7 +8,6 @@ const MAX_MB = 5;
 export default function useImageUpload() {
   const [uploading, setUploading] = useState(false);
 
-  // Resolves to the Cloudinary URL, or null if the file was rejected or the upload failed
   const upload = async (file) => {
     if (!file) return null;
 

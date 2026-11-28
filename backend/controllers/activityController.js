@@ -24,7 +24,6 @@ const parseGeoQuery = ({ lat, lng, radius }) => {
   return { latitude, longitude, radiusKm };
 };
 
-// POST /api/activities
 export const createActivity = async (req, res) => {
   const data = validateActivityInput(req.body);
   assertEndAfterStart(data.startTime, data.endTime);
@@ -32,14 +31,13 @@ export const createActivity = async (req, res) => {
   const activity = await Activity.create({
     ...data,
     host: req.user._id,
-    participants: [req.user._id], // creator is automatically a participant
+    participants: [req.user._id],
   });
   await activity.populate("host", HOST_FIELDS);
 
   res.status(201).json({ success: true, activity });
 };
 
-// GET /api/activities?q=&category=&from=&to=&sort=&lat=&lng=&radius=&page=&limit=
 export const getActivities = async (req, res) => {
   const { q, category, from, to, sort = "upcoming" } = req.query;
   const page = Math.max(parseInt(req.query.page) || 1, 1);
@@ -96,7 +94,6 @@ export const getActivities = async (req, res) => {
   });
 };
 
-// GET /api/activities/nearby?lat=&lng=&radius=   (closest first)
 export const getNearbyActivities = async (req, res) => {
   const geo = parseGeoQuery(req.query);
   if (!geo) throw httpError(400, "lat and lng are required");
@@ -119,7 +116,6 @@ export const getNearbyActivities = async (req, res) => {
   res.status(200).json({ success: true, activities });
 };
 
-// GET /api/activities/:id
 export const getActivityById = async (req, res) => {
   const activity = await Activity.findById(req.params.id)
     .populate("host", HOST_FIELDS)
@@ -129,7 +125,6 @@ export const getActivityById = async (req, res) => {
   res.status(200).json({ success: true, activity });
 };
 
-// PUT /api/activities/:id  (host only; also used to cancel)
 export const updateActivity = async (req, res) => {
   const activity = await Activity.findById(req.params.id);
   if (!activity) throw httpError(404, "Activity not found");
@@ -164,7 +159,6 @@ export const updateActivity = async (req, res) => {
   res.status(200).json({ success: true, activity });
 };
 
-// DELETE /api/activities/:id  (host only)
 export const deleteActivity = async (req, res) => {
   const activity = await Activity.findById(req.params.id);
   if (!activity) throw httpError(404, "Activity not found");
@@ -179,7 +173,6 @@ export const deleteActivity = async (req, res) => {
   res.status(200).json({ success: true, message: "Activity deleted" });
 };
 
-// DELETE /api/activities/:id/leave
 export const leaveActivity = async (req, res) => {
   await mongoose.connection.transaction(async (session) => {
     const activity = await Activity.findOneAndUpdate(
@@ -196,14 +189,12 @@ export const leaveActivity = async (req, res) => {
     if (!activity) {
       throw httpError(400, "You can only leave upcoming activities you've joined (hosts should cancel instead)");
     }
-    // remove the accepted request so the user can ask to join again later
     await JoinRequest.deleteOne({ activity: activity._id, requester: req.user._id }, { session });
   });
 
   res.status(200).json({ success: true, message: "You left the activity" });
 };
 
-// GET /api/my-activities/created
 export const getMyCreatedActivities = async (req, res) => {
   const activities = await Activity.find({ host: req.user._id })
     .sort({ date: -1 })
@@ -212,7 +203,6 @@ export const getMyCreatedActivities = async (req, res) => {
   res.status(200).json({ success: true, activities });
 };
 
-// GET /api/my-activities/joined
 export const getMyJoinedActivities = async (req, res) => {
   const activities = await Activity.find({
     participants: req.user._id,
@@ -224,11 +214,9 @@ export const getMyJoinedActivities = async (req, res) => {
   res.status(200).json({ success: true, activities });
 };
 
-// GET /api/activities/recommended  (logged-in users)
 export const getRecommendedActivities = async (req, res) => {
   const limit = Math.min(Math.max(parseInt(req.query.limit) || 6, 1), 20);
 
-  // Upcoming, not yours, not already joined, and still has room
   const base = {
     status: "active",
     date: { $gt: new Date() },
@@ -253,7 +241,6 @@ export const getRecommendedActivities = async (req, res) => {
 
   const basedOnInterests = activities.length > 0;
 
-  // No interests, or no matches: fall back to whatever is happening soonest
   if (!basedOnInterests) {
     activities = await Activity.find(base).sort({ date: 1 }).limit(limit).populate("host", HOST_FIELDS);
   }

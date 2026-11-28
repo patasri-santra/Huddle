@@ -12,7 +12,6 @@ const sendAuthResponse = (res, statusCode, user) => {
   });
 };
 
-// POST /api/auth/register
 export const register = async (req, res) => {
   const { name, email, password, confirmPassword } = req.body;
 
@@ -47,7 +46,6 @@ export const register = async (req, res) => {
   sendAuthResponse(res, 201, user);
 };
 
-// POST /api/auth/login
 export const login = async (req, res) => {
   const { email, password } = req.body;
 
@@ -66,7 +64,6 @@ export const login = async (req, res) => {
   sendAuthResponse(res, 200, user);
 };
 
-// GET /api/auth/me
 export const getMe = async (req, res) => {
   res.status(200).json({ success: true, user: formatUser(req.user) });
 };

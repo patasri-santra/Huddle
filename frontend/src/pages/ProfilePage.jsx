@@ -52,7 +52,7 @@ export default function ProfilePage() {
   const { data, loading, error, reload } = useFetch(() => getUserProfile(id), [id]);
 
   useEffect(() => {
-    setEditing(false); // opening another profile never starts in edit mode
+    setEditing(false); 
   }, [id]);
 
   if (loading && data?.user._id !== id) return <ProfileSkeleton />;
@@ -73,7 +73,6 @@ export default function ProfilePage() {
   const { user: profile, stats, hostedActivities, joinedActivities } = data;
   const isOwner = user?._id === profile._id;
 
-  // keep the navbar (AuthContext) and this page in sync after any change
   const handleUserUpdated = (updatedUser) => {
     updateUser(updatedUser);
     reload();

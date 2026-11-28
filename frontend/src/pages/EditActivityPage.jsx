@@ -10,7 +10,6 @@ import { getActivityById, updateActivity } from "../services/activityService";
 import { getActivityPhase } from "../utils/activityPhase";
 import { getEndDate, toInputDate, toInputTime } from "../utils/formatDate";
 
-// API shape -> form shape (times shown in the viewer's own timezone)
 const toFormValues = (activity) => {
   const start = new Date(activity.date);
   const end = getEndDate(activity);

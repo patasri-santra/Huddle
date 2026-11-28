@@ -1,7 +1,6 @@
 import cloudinary from "../config/cloudinary.js";
 import { httpError } from "../utils/httpError.js";
 
-// POST /api/uploads/image  (multipart/form-data, field name: "image")
 export const uploadImage = async (req, res) => {
   if (!req.file) throw httpError(400, "Please attach an image in the 'image' field");
 

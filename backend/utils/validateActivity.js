@@ -12,7 +12,6 @@ export const assertEndAfterStart = (startTime, endTime) => {
   }
 };
 
-// partial = true is used for updates: only validate the fields that were sent
 export const validateActivityInput = (body, { partial = false } = {}) => {
   const data = {};
 

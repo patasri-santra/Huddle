@@ -56,7 +56,6 @@ export default function ExploreFilters({
         />
       </div>
 
-      {/* Only this row scrolls sideways on small screens, never the page */}
       <div className="-mx-4 overflow-x-auto px-4 pb-1">
         <div className="flex w-max gap-2" role="group" aria-label="Filter by category">
           <Chip active={!category} onClick={() => onCategoryChange("")}>

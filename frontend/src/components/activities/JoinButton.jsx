@@ -1,7 +1,6 @@
 import { Ban, CalendarX, Check, Clock, History, Settings, Users } from "lucide-react";
 import Button from "../common/Button";
 
-// States that are information, not actions, render as a status pill
 const STATUS = {
   joined: { label: "Joined", icon: Check, className: "bg-success/20 text-ink" },
   pending: { label: "Request Pending", icon: Clock, className: "bg-peach text-ink" },

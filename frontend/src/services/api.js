@@ -10,8 +10,6 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
-// If the server rejects our token, sign out instead of leaving a half-logged-in screen.
-// The auth endpoints are excluded: a wrong password is a 401 too, and /auth/me runs at startup.
 const AUTH_CHECK_PATHS = ["/auth/login", "/auth/register", "/auth/me"];
 
 api.interceptors.response.use(

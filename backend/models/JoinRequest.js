@@ -12,7 +12,6 @@ const joinRequestSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-// One request per person per activity, enforced by the database itself
 joinRequestSchema.index({ activity: 1, requester: 1 }, { unique: true });
 joinRequestSchema.index({ host: 1, status: 1, createdAt: -1 });
 joinRequestSchema.index({ requester: 1, createdAt: -1 });

@@ -10,7 +10,7 @@ import { protect } from "../middleware/authMiddleware.js";
 
 const router = express.Router();
 
-router.use(protect); // every join-request route needs a logged-in user
+router.use(protect); 
 
 router.get("/received", getReceivedRequests);
 router.get("/sent", getSentRequests);

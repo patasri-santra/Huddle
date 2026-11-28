@@ -12,7 +12,6 @@ export default function AvatarUpload({ user, onUserUpdated }) {
   const [saving, setSaving] = useState(false);
   const busy = uploading || saving;
 
-  // profileImage "" removes the photo
   const save = async (profileImage) => {
     setSaving(true);
     try {

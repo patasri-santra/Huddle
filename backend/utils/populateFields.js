@@ -1,2 +1,2 @@
-export const HOST_FIELDS = "name profileImage bio"; // never expose email
+export const HOST_FIELDS = "name profileImage bio"; 
 export const PARTICIPANT_FIELDS = "name profileImage";

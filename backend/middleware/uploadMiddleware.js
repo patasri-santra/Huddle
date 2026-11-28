@@ -5,7 +5,7 @@ const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/webp"];
 
 const upload = multer({
   storage: multer.memoryStorage(),
-  limits: { fileSize: 5 * 1024 * 1024, files: 1 }, // 5 MB, one file
+  limits: { fileSize: 5 * 1024 * 1024, files: 1 }, 
   fileFilter: (req, file, cb) => {
     if (!ALLOWED_TYPES.includes(file.mimetype)) {
       return cb(httpError(400, "Only JPG, PNG or WebP images are allowed"));

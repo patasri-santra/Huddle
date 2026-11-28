@@ -30,7 +30,6 @@ function RowSkeletons() {
   );
 }
 
-// Handles loading / error / empty for one list, then hands the items to `children`
 function Section({ query, getItems, empty, children }) {
   if (query.loading && !query.data) return <RowSkeletons />;
 
@@ -125,7 +124,6 @@ export default function MyActivitiesPage() {
   const [pendingConfirm, setPendingConfirm] = useState(null);
   const [confirmBusy, setConfirmBusy] = useState(false);
 
-  // After any change, refetch from the server so the screen can never drift from the database
   const reloadAll = () => {
     createdQuery.reload();
     joinedQuery.reload();
@@ -144,7 +142,6 @@ export default function MyActivitiesPage() {
         toast.success("Request declined");
       }
     } catch (err) {
-      // e.g. "Activity is full" when someone else's accept landed first
       toast.error(err.response?.data?.message || "Something went wrong");
     } finally {
       setBusyRequestId(null);

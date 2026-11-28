@@ -7,7 +7,7 @@ export default function Layout() {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    window.scrollTo(0, 0); // new page starts at the top
+    window.scrollTo(0, 0);
   }, [pathname]);
 
   return (

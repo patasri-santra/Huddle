@@ -20,7 +20,6 @@ const normalizeInterests = (value) => {
   return cleaned;
 };
 
-// Whitelist: only these four fields can ever be changed through the profile endpoint
 export const validateProfileInput = (body) => {
   const data = {};
 

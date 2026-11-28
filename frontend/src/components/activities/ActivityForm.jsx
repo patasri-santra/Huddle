@@ -20,7 +20,6 @@ const EMPTY_VALUES = {
   maxParticipants: "",
 };
 
-// date + time typed in the browser are in the user's own timezone
 const toDateTime = (date, time) => new Date(`${date}T${time}`);
 
 export default function ActivityForm({ initialValues = EMPTY_VALUES, onSubmit, submitLabel = "Publish activity" }) {
@@ -35,7 +34,6 @@ export default function ActivityForm({ initialValues = EMPTY_VALUES, onSubmit, s
 
   const descriptionLength = watch("description")?.length || 0;
 
-  // Turn form values into the exact shape the API expects
   const submit = (values) =>
     onSubmit({
       title: values.title.trim(),

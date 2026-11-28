@@ -6,7 +6,6 @@ const MESSAGES = {
   3: "Finding your location took too long. Please try again.",
 };
 
-// Only asks the browser for permission when request() is called (a button click), never on page load
 export default function useGeolocation() {
   const [coords, setCoords] = useState(null);
   const [locating, setLocating] = useState(false);
@@ -23,7 +22,6 @@ export default function useGeolocation() {
 
     navigator.geolocation.getCurrentPosition(
       (position) => {
-        // Rounded to 3 decimals (~100 m): a radius filter doesn't need your exact spot
         setCoords({
           lat: Number(position.coords.latitude.toFixed(3)),
           lng: Number(position.coords.longitude.toFixed(3)),

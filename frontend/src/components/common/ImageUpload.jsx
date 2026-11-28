@@ -12,7 +12,7 @@ export default function ImageUpload({ value, onChange, onUploadingChange, label 
 
   const handleFile = async (event) => {
     const file = event.target.files[0];
-    event.target.value = ""; // so picking the same file again still fires
+    event.target.value = ""; 
     const url = await upload(file);
     if (url) onChange(url);
   };

@@ -1,4 +1,4 @@
-// `date` is the exact start moment, so the browser shows it in the viewer's own timezone
+
 export const formatActivityDate = (isoString) =>
   new Intl.DateTimeFormat(undefined, {
     weekday: "short",
@@ -8,7 +8,6 @@ export const formatActivityDate = (isoString) =>
     minute: "2-digit",
   }).format(new Date(isoString));
 
-  // "2026-12-06" -> start and end of that day in the viewer's timezone, as ISO strings (null if invalid)
 export const getDayRange = (dateString) => {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(dateString)) return null;
 
@@ -19,7 +18,6 @@ export const getDayRange = (dateString) => {
   return { from: start.toISOString(), to: end.toISOString() };
 };
 
-// Today's date as YYYY-MM-DD in local time, for <input type="date" min="...">
 export const toInputDate = (date) => {
   const month = String(date.getMonth() + 1).padStart(2, "0");
   const day = String(date.getDate()).padStart(2, "0");
@@ -34,7 +32,6 @@ export const toInputTime = (date) => {
 
 export const todayInputValue = () => toInputDate(new Date());
 
-// "5 minutes ago", "yesterday"
 export const timeAgo = (isoString) => {
   const seconds = Math.round((new Date(isoString).getTime() - Date.now()) / 1000);
   const formatter = new Intl.RelativeTimeFormat(undefined, { numeric: "auto" });
@@ -66,7 +63,6 @@ const toMinutes = (clock) => {
   return hours * 60 + minutes;
 };
 
-// End moment = start moment + (endTime - startTime), so it shows in the viewer's own timezone too
 export const getEndDate = ({ date, startTime, endTime }) => {
   if (!endTime) return null;
   const minutes = toMinutes(endTime) - toMinutes(startTime);

@@ -14,7 +14,6 @@ const sizes = {
   lg: "px-7 py-3.5 text-base",
 };
 
-// Renders a router <Link> when `to` is given, otherwise a <button>
 export default function Button({ to, variant = "primary", size = "md", className = "", children, ...props }) {
   const classes = `${base} ${variants[variant]} ${sizes[size]} ${className}`;
 

@@ -1,6 +1,5 @@
 import { BookOpen, Camera, Code, Coffee, Compass, Dumbbell, Film, Sparkles, Trophy } from "lucide-react";
 
-// Keep in sync with CATEGORIES in backend/models/Activity.js
 export const CATEGORIES = [
   { name: "Sports", icon: Trophy },
   { name: "Food and Cafes", icon: Coffee },

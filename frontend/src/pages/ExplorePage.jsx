@@ -16,7 +16,7 @@ import { CATEGORIES } from "../utils/categories";
 import { getDayRange } from "../utils/formatDate";
 
 const PAGE_SIZE = 12;
-const MAP_LIMIT = 50; // the API's maximum page size
+const MAP_LIMIT = 50; 
 const gridClass = "grid gap-6 sm:grid-cols-2 lg:grid-cols-3";
 
 const VIEWS = [
@@ -28,10 +28,9 @@ export default function ExplorePage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const geo = useGeolocation();
   const [radius, setRadius] = useState(10);
-  const [manualPoint, setManualPoint] = useState(null); // search center chosen by clicking the map
+  const [manualPoint, setManualPoint] = useState(null); 
   const [pickMode, setPickMode] = useState(false);
 
-  // Read the URL, ignoring anything invalid (people can edit the address bar)
   const q = searchParams.get("q") || "";
   const rawCategory = searchParams.get("category");
   const category = CATEGORIES.some((c) => c.name === rawCategory) ? rawCategory : "";
@@ -41,13 +40,11 @@ export default function ExplorePage() {
   const page = Math.max(parseInt(searchParams.get("page")) || 1, 1);
   const view = searchParams.get("view") === "map" ? "map" : "list";
 
-  // Device location wins over a map-picked point
   const searchPoint = geo.coords || manualPoint;
 
   const [searchText, setSearchText] = useState(q);
   const debouncedSearch = useDebounce(searchText, 400);
 
-  // Empty values remove the param; any change except `page` sends you back to page 1
   const updateParams = (changes) => {
     setSearchParams(
       (prev) => {
@@ -63,7 +60,6 @@ export default function ExplorePage() {
   useEffect(() => {
     const trimmed = debouncedSearch.trim();
     if (trimmed !== q) updateParams({ q: trimmed });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [debouncedSearch]);
 
   const { data, loading, error, reload } = useFetch(
@@ -96,7 +92,7 @@ export default function ExplorePage() {
   };
 
   const handlePick = (point) => {
-    geo.clear(); // so the picked point isn't overridden by an older device location
+    geo.clear();
     setManualPoint(point);
     setPickMode(false);
   };
@@ -195,7 +191,6 @@ export default function ExplorePage() {
         <p className="mb-4 text-sm text-ink/70" aria-live="polite">
           {data.total} {data.total === 1 ? "activity" : "activities"} found
         </p>
-        {/* While a new page of results loads, keep the old cards visible but dimmed */}
         <div className={`${gridClass} transition-opacity ${loading ? "opacity-60" : ""}`}>
           {data.activities.map((activity) => (
             <ActivityCard key={activity._id} activity={activity} />

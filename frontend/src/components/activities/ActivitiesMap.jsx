@@ -8,10 +8,8 @@ import { DEFAULT_MAP_CENTER, DEFAULT_MAP_ZOOM, toLatLng } from "../../utils/geo"
 import { markerIcon } from "../../utils/leafletIcon";
 import { formatActivityDate } from "../../utils/formatDate";
 
-const round = (n) => Number(n.toFixed(3)); // ~100 m is plenty for a search center
+const round = (n) => Number(n.toFixed(3)); 
 
-// Re-fits the view only when the RESULTS change (fitKey), never on every render,
-// otherwise it would fight the user while they pan and zoom
 function FitBounds({ fitKey, points, center, radiusKm }) {
   const map = useMap();
 
@@ -19,7 +17,6 @@ function FitBounds({ fitKey, points, center, radiusKm }) {
     const bounds = L.latLngBounds(points);
     if (center) bounds.extend(L.latLng(center.lat, center.lng).toBounds(radiusKm * 2000));
     if (bounds.isValid()) map.fitBounds(bounds, { padding: [40, 40], maxZoom: 15 });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [map, fitKey]);
 
   return null;

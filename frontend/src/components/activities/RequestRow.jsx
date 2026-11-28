@@ -10,7 +10,6 @@ const BLOCKED = {
   ended: "Activity already started",
 };
 
-// mode "received": a host reviewing a request. mode "sent": your own pending request.
 export default function RequestRow({ request, mode, busy, onAccept, onReject }) {
   const { activity } = request;
 

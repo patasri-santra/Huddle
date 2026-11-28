@@ -30,8 +30,6 @@ export default function DashboardPage() {
     [geo.coords]
   );
 
-  // If location permission was already granted earlier, load nearby results silently.
-  // Nothing is ever asked on page load: the prompt only appears when you click the button.
   useEffect(() => {
     if (!navigator.permissions?.query) return;
     navigator.permissions
@@ -40,7 +38,6 @@ export default function DashboardPage() {
         if (status.state === "granted") geo.request();
       })
       .catch(() => {});
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const handleSearch = (event) => {

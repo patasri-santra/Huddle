@@ -25,7 +25,6 @@ function FlyTo({ target }) {
   return null;
 }
 
-// value / onChange use { lat, lng }, which is Leaflet's own order, so there's no GeoJSON swap here
 export default function LocationPicker({ value, onChange, error }) {
   const geo = useGeolocation();
   const [flyTarget, setFlyTarget] = useState(null);
@@ -35,7 +34,6 @@ export default function LocationPicker({ value, onChange, error }) {
       onChange(geo.coords);
       setFlyTarget(geo.coords);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [geo.coords]);
 
   return (

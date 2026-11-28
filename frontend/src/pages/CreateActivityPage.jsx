@@ -12,7 +12,6 @@ export default function CreateActivityPage() {
       toast.success("Activity published!");
       navigate(`/activities/${data.activity._id}`);
     } catch (err) {
-      // the form keeps its values, so nothing is lost
       toast.error(err.response?.data?.message || "Couldn't publish your activity");
     }
   };

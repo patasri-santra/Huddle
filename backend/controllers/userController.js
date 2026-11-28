@@ -6,10 +6,8 @@ import { validateProfileInput } from "../utils/validateProfile.js";
 import { assertCloudinaryUrl } from "../utils/validators.js";
 import { HOST_FIELDS } from "../utils/populateFields.js";
 
-// No email, no password, no coordinates
 const PUBLIC_PROFILE_FIELDS = "name profileImage bio interests locationLabel createdAt";
 
-// GET /api/users/:id  (public)
 export const getUserProfile = async (req, res) => {
   const user = await User.findById(req.params.id).select(PUBLIC_PROFILE_FIELDS);
   if (!user) throw httpError(404, "User not found");
@@ -40,7 +38,6 @@ export const getUserProfile = async (req, res) => {
   });
 };
 
-// PUT /api/users/profile  (edits the logged-in user, nobody else)
 export const updateProfile = async (req, res) => {
   const data = validateProfileInput(req.body);
   const user = await User.findByIdAndUpdate(req.user._id, data, { new: true, runValidators: true });
@@ -48,7 +45,6 @@ export const updateProfile = async (req, res) => {
   res.status(200).json({ success: true, user: formatUser(user) });
 };
 
-// PUT /api/users/profile-image  body: { profileImage: "<url from /api/uploads/image>" } ("" removes it)
 export const updateProfileImage = async (req, res) => {
   const { profileImage } = req.body;
   if (profileImage === undefined) throw httpError(400, "profileImage is required");

@@ -1,7 +1,6 @@
 import { useEffect, useRef } from "react";
 import Button from "./Button";
 
-// Uses the browser's built-in <dialog>: focus trapping and Escape-to-close come free
 export default function ConfirmDialog({
   open,
   title,
@@ -24,7 +23,7 @@ export default function ConfirmDialog({
     <dialog
       ref={dialogRef}
       onCancel={(event) => {
-        event.preventDefault(); // we close it ourselves through state
+        event.preventDefault(); 
         if (!busy) onCancel();
       }}
       className="m-auto w-[calc(100%-2rem)] max-w-md rounded-3xl bg-white p-6 shadow-xl backdrop:bg-black/40"

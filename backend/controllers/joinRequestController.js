@@ -6,7 +6,6 @@ import { HOST_FIELDS, PARTICIPANT_FIELDS } from "../utils/populateFields.js";
 
 const REQUESTER_FIELDS = "name profileImage bio interests";
 
-// Works out the right error when a conditional request update matched nothing
 const explainRequestFailure = async (requestId, userId) => {
   const request = await JoinRequest.findById(requestId);
   if (!request) return httpError(404, "Join request not found");
@@ -16,7 +15,6 @@ const explainRequestFailure = async (requestId, userId) => {
   return httpError(409, `This request was already ${request.status}`);
 };
 
-// Works out why the activity update matched nothing
 const explainAcceptFailure = async (activityId, requesterId, session) => {
   const activity = await Activity.findById(activityId).session(session);
   if (!activity) return httpError(404, "Activity no longer exists");
@@ -28,7 +26,6 @@ const explainAcceptFailure = async (activityId, requesterId, session) => {
   return httpError(409, "Activity is full");
 };
 
-// POST /api/join-requests/:activityId
 export const createJoinRequest = async (req, res) => {
   const activity = await Activity.findById(req.params.activityId);
   if (!activity) throw httpError(404, "Activity not found");
@@ -62,7 +59,7 @@ export const createJoinRequest = async (req, res) => {
       host: activity.host,
     });
   } catch (error) {
-    // two simultaneous clicks: the unique index is the safety net
+ 
     if (error.code === 11000) {
       throw httpError(409, "You already have a request for this activity");
     }
@@ -72,7 +69,6 @@ export const createJoinRequest = async (req, res) => {
   res.status(201).json({ success: true, request });
 };
 
-// GET /api/join-requests/received?status=pending
 export const getReceivedRequests = async (req, res) => {
   const filter = { host: req.user._id };
   if (req.query.status !== undefined) {
@@ -88,7 +84,6 @@ export const getReceivedRequests = async (req, res) => {
   res.status(200).json({ success: true, requests });
 };
 
-// GET /api/join-requests/sent
 export const getSentRequests = async (req, res) => {
   const requests = await JoinRequest.find({ requester: req.user._id })
     .sort({ createdAt: -1 })
@@ -98,10 +93,8 @@ export const getSentRequests = async (req, res) => {
   res.status(200).json({ success: true, requests });
 };
 
-// PATCH /api/join-requests/:requestId/accept
 export const acceptRequest = async (req, res) => {
   const { request, activity } = await mongoose.connection.transaction(async (session) => {
-    // 1. Claim the request: only succeeds if it is still pending and this user is the host
     const joinRequest = await JoinRequest.findOneAndUpdate(
       { _id: req.params.requestId, host: req.user._id, status: "pending" },
       { status: "accepted" },
@@ -109,7 +102,6 @@ export const acceptRequest = async (req, res) => {
     );
     if (!joinRequest) throw await explainRequestFailure(req.params.requestId, req.user._id);
 
-    // 2. Add the participant only if there is still room. One atomic operation.
     const updatedActivity = await Activity.findOneAndUpdate(
       {
         _id: joinRequest.activity,
@@ -122,7 +114,6 @@ export const acceptRequest = async (req, res) => {
       { $addToSet: { participants: joinRequest.requester } },
       { new: true, session }
     );
-    // Throwing here aborts the transaction, which un-accepts the request automatically
     if (!updatedActivity) {
       throw await explainAcceptFailure(joinRequest.activity, joinRequest.requester, session);
     }
@@ -138,7 +129,6 @@ export const acceptRequest = async (req, res) => {
   res.status(200).json({ success: true, request, activity });
 };
 
-// PATCH /api/join-requests/:requestId/reject
 export const rejectRequest = async (req, res) => {
   const request = await JoinRequest.findOneAndUpdate(
     { _id: req.params.requestId, host: req.user._id, status: "pending" },

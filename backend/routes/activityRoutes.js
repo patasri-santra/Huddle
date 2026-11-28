@@ -14,7 +14,7 @@ import { protect } from "../middleware/authMiddleware.js";
 const router = express.Router();
 
 router.get("/nearby", getNearbyActivities);
-router.get("/recommended", protect, getRecommendedActivities); // must stay above "/:id"
+router.get("/recommended", protect, getRecommendedActivities); 
 router.route("/").get(getActivities).post(protect, createActivity);
 router
   .route("/:id")
