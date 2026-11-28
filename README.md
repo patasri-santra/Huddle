@@ -5,7 +5,6 @@ A location-based platform where people host activities (badminton, cafe hops, st
 **Live app:** https://huddle-mu-black.vercel.app
 **Live API:** https://huddle-l0wt.onrender.com/api/health
 **Demo account:** register your own account on the live app
-**Demo video:** _add your recording link here_
 
 > **Note:** the API runs on Render's free tier, so the first request after a period of inactivity can take up to a minute to respond.
 
