@@ -2,7 +2,7 @@
 
 The React client for **Huddle**, a location-based platform for discovering and hosting activities with people nearby. This folder contains the web app only. For the product overview, API reference and backend setup, see the [root README](../README.md).
 
-> **Live demo:** _add your Vercel link here after deployment_
+> **Live demo:** https://huddle-mu-black.vercel.app/
 
 ## Tech stack
 
